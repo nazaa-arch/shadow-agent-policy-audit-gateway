@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadow-agent-policy-audit-gateway"
+version = "0.1.0"
+description = "Runlayer-lite local MCP reverse proxy logging every tool call, blocking unregistered shadow agents, with Next.js audit UI."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Naza Firmansyah" }]
+dependencies = []
+
+[project.scripts]
+shadow-gateway = "shadow_gateway.cli:run_cli"
+
+[tool.setuptools.packages.find]
+include = ["shadow_gateway*"]

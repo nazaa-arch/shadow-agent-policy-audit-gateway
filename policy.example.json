@@ -1,0 +1,46 @@
+{
+  "policy": {
+    "mode": "enforce",
+    "block_unregistered_agents": true,
+    "require_token_when_configured": true,
+    "global_denied_tools": [
+      "shell.exec",
+      "system.shutdown",
+      "fs.rm_rf"
+    ],
+    "blocked_argument_patterns": [
+      "\\.\\./",
+      "(?i)(rm\\s+-rf|mkfs\\.|:\\(\\)\\{)",
+      "(?i)(DROP\\s+TABLE|TRUNCATE\\s+TABLE)"
+    ],
+    "sensitive_keys": [
+      "password",
+      "secret",
+      "token",
+      "api_key",
+      "authorization",
+      "private_key"
+    ],
+    "default_rate_limit_per_minute": 60
+  },
+  "agents": [
+    {
+      "agent_id": "cursor-ide-agent",
+      "name": "Cursor IDE Assistant",
+      "owner": "platform-eng",
+      "token_sha256": "",
+      "allowed_tools": [
+        "github.*",
+        "jira.read_*",
+        "postgres.query_readonly"
+      ],
+      "denied_tools": [
+        "github.delete_repo"
+      ],
+      "max_calls_per_minute": 60,
+      "status": "active",
+      "environment": "workstation",
+      "notes": "Sample local developer IDE agent"
+    }
+  ]
+}
